@@ -1,0 +1,8 @@
+.env
+env/
+venv
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+medical_rag_chatbot.egg-info/
