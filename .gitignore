@@ -6,3 +6,4 @@ __pycache__/
 *.pyc
 .DS_Store
 medical_rag_chatbot.egg-info/
+.idea

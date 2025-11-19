@@ -7,20 +7,23 @@ from langchain.document_loaders import PyPDFLoader, DirectoryLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 
 
-def load_pdfs_from_directory(directory_path: str):
+def load_pdfs_from_directory(directory_path: str = DATA_PATH):
     if not os.path.exists(directory_path):
         raise CustomException(f"The directory {directory_path} does not exist.")
     try:
         logger.info(f"Loading PDFs from directory: {directory_path}")
+
         loader = DirectoryLoader(directory_path, glob='**/*.pdf', loader_cls=PyPDFLoader)
         documents = loader.load()
         logger.info(f"Loaded {len(documents)} documents from {directory_path}")
         return documents
     except Exception as e:
+
         logger.error(f"Error loading PDFs from directory: {e}")
         raise CustomException("Failed to load PDFs from directory.", e)
-    
-    
+
+
+
 def split_documents(documents):
     try:
         logger.info("Splitting documents into chunks.")
